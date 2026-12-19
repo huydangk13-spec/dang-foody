@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DANG FOOD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">DANG FOOD</div>
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#products">Sản phẩm</a>
+        <a href="#contact">Liên hệ</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Ăn ngon mỗi ngày!</h1>
+    <p>Đồ ăn và thức uống chất lượng dành cho bạn.</p>
+    <a href="#products" class="btn">Khám phá ngay</a>
+</section>
+
+<section class="products" id="products">
+    <h2>Sản phẩm nổi bật</h2>
+
+    <div class="product-list">
+
+        <div class="product">
+            <div class="product-image">🍔</div>
+            <h3>Hamburger</h3>
+            <p>35.000đ</p>
+            <button onclick="addCart('Hamburger',35000)">
+                Thêm vào giỏ
+            </button>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🧋</div>
+            <h3>Trà sữa</h3>
+            <p>25.000đ</p>
+            <button onclick="addCart('Trà sữa',25000)">
+                Thêm vào giỏ
+            </button>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🍕</div>
+            <h3>Pizza</h3>
+            <p>50.000đ</p>
+            <button onclick="addCart('Pizza',50000)">
+                Thêm vào giỏ
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section class="cart">
+    <h2>Giỏ hàng</h2>
+    <div id="cart-items">Chưa có sản phẩm.</div>
+    <h3 id="total">Tổng tiền: 0đ</h3>
+</section>
+
+<footer id="contact">
+    <p>© 2026 DANG FOOD</p>
+    <p>Website bán đồ ăn và thức uống</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
