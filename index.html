@@ -2,172 +2,600 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DANG FOOD</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>DANG CRAFT RPG 0.2</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;overflow:hidden;
+ background:#17251b;
+ font-family:Arial;
+ touch-action:none;
+}
+canvas{display:block}
+
+#hud{
+ position:absolute;top:12px;left:10px;
+ color:white;background:#17251ee8;
+ padding:12px;border:1px solid #70866a;
+ border-radius:10px;width:195px;
+ font-size:12px;pointer-events:none;
+}
+#hud h3{color:#a8df7e;margin:0 0 9px}
+.bar{height:9px;background:#444;border-radius:5px;margin:5px 0 8px;overflow:hidden}
+.fill{height:100%;width:100%}
+#hp{background:#e54b4b}
+#exp{background:#e6bd43}
+#monsterInfo{
+ position:absolute;top:12px;right:10px;
+ background:#17251ee8;color:white;
+ border-radius:9px;padding:10px;
+ font-size:12px;
+}
+#joystick{
+ position:absolute;bottom:25px;left:22px;
+ width:125px;height:125px;border-radius:50%;
+ background:#ffffff20;
+ border:2px solid #ffffff66;
+ touch-action:none;
+}
+#stick{
+ position:absolute;width:55px;height:55px;
+ background:#d8e7d9bb;border:2px solid white;
+ border-radius:50%;left:33px;top:33px;
+ pointer-events:none;
+}
+#attack{
+ position:absolute;bottom:43px;right:25px;
+ width:78px;height:78px;border-radius:50%;
+ background:#a23b32;color:white;
+ border:3px solid #e9a18b;
+ font-weight:bold;font-size:13px;
+}
+#hint{
+ position:absolute;bottom:8px;left:50%;
+ transform:translateX(-50%);
+ color:white;font-size:10px;
+ white-space:nowrap;
+}
+</style>
 </head>
+
 <body>
 
-<header>
-    <div class="logo">DANG FOOD</div>
-    <nav>
-        <a href="#home">Trang chủ</a>
-        <a href="#products">Sản phẩm</a>
-        <a href="sms:0344851779">Liên hệ</a>
-    </nav>
-</header>
+<div id="hud">
+<h3>DANG CRAFT RPG</h3>
+<div>Level: <span id="level">1</span></div>
+<div>HP: <span id="hpText">100/100</span></div>
+<div class="bar"><div class="fill" id="hp"></div></div>
+<div>EXP: <span id="expText">0/100</span></div>
+<div class="bar"><div class="fill" id="exp"></div></div>
+<div>Vũ khí: Kiếm gỗ</div>
+<div id="position">Vị trí: 0, 0</div>
+</div>
 
-<section class="hero" id="home">
-    <h1>Ăn ngon mỗi ngày!</h1>
-    <p>Đồ ăn và thức uống chất lượng dành cho bạn.</p>
-    <a href="#products" class="btn">Khám phá ngay</a>
-</section>
+<div id="monsterInfo">
+<strong>THẾ GIỚI</strong>
+<div>Quái vật: <span id="monsterCount">0</span></div>
+<div id="status">Đang khám phá...</div>
+</div>
 
-<section class="products" id="products">
-    <h2>Sản phẩm nổi bật</h2>
+<div id="joystick">
+<div id="stick"></div>
+</div>
 
-    <div class="product-list">
+<button id="attack">⚔ ATTACK</button>
+<div id="hint">Kéo joystick để di chuyển · Nhấn ATTACK để đánh</div>
 
-        <div class="product">
-            <div class="product-image">🍔</div>
-            <h3>Hamburger</h3>
-            <p>35.000đ</p>
-            <button onclick="addCart('Hamburger',35000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Hamburger',35000)">🛒 Mua hàng</button>
-        </div>
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
+</script>
 
-        <div class="product">
-            <div class="product-image">🧋</div>
-            <h3>Trà sữa</h3>
-            <p>25.000đ</p>
-            <button onclick="addCart('Trà sữa',25000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Trà sữa',25000)">🛒 Mua hàng</button>
-        </div>
+<script type="module">
+import * as THREE from "three";
 
-        <div class="product">
-            <div class="product-image">🍕</div>
-            <h3>Pizza</h3>
-            <p>50.000đ</p>
-            <button onclick="addCart('Pizza',50000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Pizza',50000)">🛒 Mua hàng</button>
-        </div>
+// ===========================
+// 1. KHỞI TẠO
+// ===========================
 
-        <div class="product">
-            <div class="product-image">🧀</div>
-            <h3>Phô mai Con Bò Cười</h3>
-            <p>35.000đ</p>
-            <button onclick="addCart('Phô mai Con Bò Cười',35000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Phô mai Con Bò Cười',35000)">🛒 Mua hàng</button>
-        </div>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8eb5c7);
+scene.fog = new THREE.Fog(0x8eb5c7,35,85);
 
-        <div class="product">
-            <div class="product-image">🥜</div>
-            <h3>Bánh đậu phộng da cá</h3>
-            <p>25.000đ</p>
-            <button onclick="addCart('Bánh đậu phộng da cá',25000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Bánh đậu phộng da cá',25000)">🛒 Mua hàng</button>
-        </div>
+const camera = new THREE.PerspectiveCamera(
+ 55,innerWidth/innerHeight,0.1,150
+);
 
-        <div class="product">
-            <div class="product-image">🥛</div>
-            <h3>Sữa đậu nành</h3>
-            <p>10.000đ</p>
-            <button onclick="addCart('Sữa đậu nành',10000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Sữa đậu nành',10000)">🛒 Mua hàng</button>
-        </div>
+const renderer = new THREE.WebGLRenderer({
+ antialias:false
+});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+document.body.prepend(renderer.domElement);
 
-        <div class="product">
-            <div class="product-image">🐟</div>
-            <h3>Cá hồi</h3>
-            <p>180.000đ</p>
-            <button onclick="addCart('Cá hồi',180000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Cá hồi',180000)">🛒 Mua hàng</button>
-        </div>
+scene.add(new THREE.HemisphereLight(0xffffff,0x536044,2));
 
-        <div class="product">
-            <div class="product-image">🍚</div>
-            <h3>Cơm</h3>
-            <p>15.000đ</p>
-            <button onclick="addCart('Cơm',15000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Cơm',15000)">🛒 Mua hàng</button>
-        </div>
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(10,20,5);
+scene.add(sun);
 
-        <div class="product">
-            <div class="product-image">🥛</div>
-            <h3>Sữa tươi không đường</h3>
-            <p>35.000đ</p>
-            <button onclick="addCart('Sữa tươi không đường',35000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Sữa tươi không đường',35000)">🛒 Mua hàng</button>
-        </div>
+// ===========================
+// 2. VẬT LIỆU
+// ===========================
 
-        <div class="product">
-            <div class="product-image">🍌</div>
-            <h3>Chuối</h3>
-            <p>15.000đ</p>
-            <button onclick="addCart('Chuối',15000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Chuối',15000)">🛒 Mua hàng</button>
-        </div>
+const materials={
+ grass:new THREE.MeshLambertMaterial({color:0x57964b}),
+ grass2:new THREE.MeshLambertMaterial({color:0x4b8842}),
+ trunk:new THREE.MeshLambertMaterial({color:0x76502f}),
+ leaf:new THREE.MeshLambertMaterial({color:0x28763b}),
+ stone:new THREE.MeshLambertMaterial({color:0x85898a}),
+ skin:new THREE.MeshLambertMaterial({color:0xe9bd91}),
+ shirt:new THREE.MeshLambertMaterial({color:0x3479d4}),
+ hair:new THREE.MeshLambertMaterial({color:0x38291e}),
+ slime:new THREE.MeshLambertMaterial({color:0x59d85c}),
+ slimeDark:new THREE.MeshLambertMaterial({color:0x258e35}),
+ black:new THREE.MeshBasicMaterial({color:0x18251c})
+};
 
-        <div class="product">
-            <div class="product-image">🥜</div>
-            <h3>Bơ đậu phộng</h3>
-            <p>45.000đ</p>
-            <button onclick="addCart('Bơ đậu phộng',45000)">Thêm vào giỏ</button>
-            <button onclick="buyProduct('Bơ đậu phộng',45000)">🛒 Mua hàng</button>
-        </div>
+// ===========================
+// 3. NHÂN VẬT
+// ===========================
 
-    </div>
-</section>
+const player=new THREE.Group();
+scene.add(player);
 
-<section class="cart">
-    <h2>Giỏ hàng</h2>
-    <div id="cart-items">Chưa có sản phẩm.</div>
-    <h3 id="total">Tổng tiền: 0đ</h3>
-</section>
+function cube(w,h,d,mat,y){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.y=y;
+ return m;
+}
 
+player.add(cube(0.8,1,0.5,materials.shirt,0.8));
+player.add(cube(0.65,0.65,0.65,materials.skin,1.6));
+player.add(cube(0.67,0.2,0.67,materials.hair,1.94));
 
-<section class="account" id="account">
-    <h2>Tài khoản DANG FOODY</h2>
+player.position.set(0,0,0);
 
-    <div id="login-area">
-        <p>Đăng nhập để tạo hồ sơ và mua hàng.</p>
-        <button id="google-login">
-            Đăng nhập bằng Google
-        </button>
-    </div>
+// ===========================
+// 4. JOYSTICK
+// ===========================
 
-    <div id="profile-area" hidden>
-        <div id="user-info"></div>
+const joystick=document.getElementById("joystick");
+const stick=document.getElementById("stick");
 
-        <h3>Hoàn thiện hồ sơ</h3>
+let joyX=0,joyY=0;
+let activePointer=null;
 
-        <form id="profile-form">
-            <label for="profile-name">Họ và tên</label>
-            <input id="profile-name" required
-                   placeholder="Nhập họ và tên">
+function moveStick(e){
+ const rect=joystick.getBoundingClientRect();
+ const cx=rect.left+rect.width/2;
+ const cy=rect.top+rect.height/2;
 
-            <label for="profile-phone">Số điện thoại</label>
-            <input id="profile-phone" type="tel"
-                   required placeholder="Nhập số điện thoại">
+ let dx=e.clientX-cx;
+ let dy=e.clientY-cy;
 
-            <label for="profile-address">Địa chỉ</label>
-            <textarea id="profile-address"
-                      required placeholder="Nhập địa chỉ"></textarea>
+ const max=42;
+ const length=Math.hypot(dx,dy);
 
-            <button type="submit">Lưu hồ sơ</button>
-        </form>
+ if(length>max){
+  dx=dx/length*max;
+  dy=dy/length*max;
+ }
 
-        <button id="logout-button">Đăng xuất</button>
-    </div>
-</section>
+ joyX=dx/max;
+ joyY=dy/max;
 
+ stick.style.left=(33+dx)+"px";
+ stick.style.top=(33+dy)+"px";
+}
 
-<footer id="contact">
-    <p>© 2026 DANG FOOD</p>
-    <p>Website bán đồ ăn và thức uống</p>
-</footer>
+function resetStick(){
+ joyX=0;
+ joyY=0;
+ activePointer=null;
+ stick.style.left="33px";
+ stick.style.top="33px";
+}
 
-<script type="module" src="script.js"></script>
+joystick.addEventListener("pointerdown",e=>{
+ activePointer=e.pointerId;
+ joystick.setPointerCapture(e.pointerId);
+ moveStick(e);
+});
+
+joystick.addEventListener("pointermove",e=>{
+ if(e.pointerId===activePointer)moveStick(e);
+});
+
+joystick.addEventListener("pointerup",resetStick);
+joystick.addEventListener("pointercancel",resetStick);
+
+// Keyboard support
+const keys={};
+addEventListener("keydown",e=>keys[e.key.toLowerCase()]=true);
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+
+// ===========================
+// 5. TẠO THẾ GIỚI VÔ HẠN
+// ===========================
+
+const CHUNK=24;
+const RENDER_DISTANCE=2;
+
+const chunks=new Map();
+const obstacles=[];
+
+function random(seed){
+ let x=Math.sin(seed*127.1+311.7)*43758.5453;
+ return x-Math.floor(x);
+}
+
+function createTree(x,z,parent){
+ const tree=new THREE.Group();
+
+ tree.add(cube(0.7,1.5,0.7,materials.trunk,0.75));
+
+ const leaves=cube(2,2,2,materials.leaf,2.1);
+ tree.add(leaves);
+
+ tree.position.set(x,0,z);
+ parent.add(tree);
+
+ obstacles.push({x,z,r:1.2});
+}
+
+function createRock(x,z,parent){
+ const rock=new THREE.Mesh(
+  new THREE.BoxGeometry(1.2,0.8,1),
+  materials.stone
+ );
+ rock.position.set(x,0.4,z);
+ parent.add(rock);
+ obstacles.push({x,z,r:0.9});
+}
+
+function createChunk(cx,cz){
+ const key=cx+","+cz;
+ if(chunks.has(key))return;
+
+ const group=new THREE.Group();
+ scene.add(group);
+
+ const ground=new THREE.Mesh(
+  new THREE.BoxGeometry(CHUNK,0.3,CHUNK),
+  materials.grass
+ );
+
+ ground.position.set(
+  cx*CHUNK,-0.2,cz*CHUNK
+ );
+ group.add(ground);
+
+ const oldLength=obstacles.length;
+
+ for(let i=0;i<12;i++){
+  const seed=cx*10000+cz*1000+i*31;
+  const x=cx*CHUNK+random(seed)*CHUNK-CHUNK/2;
+  const z=cz*CHUNK+random(seed+1)*CHUNK-CHUNK/2;
+
+  if(Math.hypot(x-player.position.x,z-player.position.z)<4)continue;
+
+  if(random(seed+2)>0.4){
+   createTree(x,z,group);
+  }else{
+   createRock(x,z,group);
+  }
+ }
+
+ chunks.set(key,{
+  group,
+  obstacleStart:oldLength
+ });
+}
+
+function updateWorld(){
+ const cx=Math.floor(player.position.x/CHUNK+0.5);
+ const cz=Math.floor(player.position.z/CHUNK+0.5);
+
+ for(let x=cx-RENDER_DISTANCE;x<=cx+RENDER_DISTANCE;x++){
+  for(let z=cz-RENDER_DISTANCE;z<=cz+RENDER_DISTANCE;z++){
+   createChunk(x,z);
+  }
+ }
+
+ for(const [key,data] of chunks){
+  const [x,z]=key.split(",").map(Number);
+
+  if(Math.abs(x-cx)>RENDER_DISTANCE+1 ||
+     Math.abs(z-cz)>RENDER_DISTANCE+1){
+
+   scene.remove(data.group);
+   data.group.traverse(o=>{
+    if(o.geometry)o.geometry.dispose();
+   });
+   chunks.delete(key);
+
+   // Loại bỏ vật cản thuộc chunk đã dỡ
+   const start=x*CHUNK-CHUNK/2;
+   const end=x*CHUNK+CHUNK/2;
+   const zstart=z*CHUNK-CHUNK/2;
+   const zend=z*CHUNK+CHUNK/2;
+
+   for(let i=obstacles.length-1;i>=0;i--){
+    const o=obstacles[i];
+    if(o.x>=start && o.x<=end &&
+       o.z>=zstart && o.z<=zend){
+     obstacles.splice(i,1);
+    }
+   }
+  }
+ }
+}
+
+// ===========================
+// 6. QUÁI VẬT SLIME
+// ===========================
+
+const monsters=[];
+let nextMonsterId=0;
+
+function createSlime(x,z){
+ const slime=new THREE.Group();
+
+ slime.add(cube(1.2,0.9,1.2,materials.slime,0.45));
+
+ const eye1=cube(0.15,0.15,0.08,materials.black,0.58);
+ eye1.position.x=-0.25;
+ eye1.position.z=0.61;
+ slime.add(eye1);
+
+ const eye2=eye1.clone();
+ eye2.position.x=0.25;
+ slime.add(eye2);
+
+ slime.position.set(x,0,z);
+ scene.add(slime);
+
+ monsters.push({
+  id:++nextMonsterId,
+  mesh:slime,
+  hp:40,
+  maxHp:40,
+  speed:0.025+Math.random()*0.012,
+  attackTimer:0,
+  damage:5,
+  phase:Math.random()*6
+ });
+}
+
+// Tạo quái vật ban đầu
+for(let i=0;i<7;i++){
+ createSlime(
+  (Math.random()-0.5)*25,
+  (Math.random()-0.5)*25
+ );
+}
+
+// ===========================
+// 7. CHIẾN ĐẤU
+// ===========================
+
+let hp=100;
+let exp=0;
+let level=1;
+let invulnerable=0;
+
+function updateHUD(){
+ document.getElementById("hpText").textContent=hp+"/100";
+ document.getElementById("hp").style.width=hp+"%";
+
+ document.getElementById("expText").textContent=exp+"/100";
+ document.getElementById("exp").style.width=exp+"%";
+
+ document.getElementById("level").textContent=level;
+ document.getElementById("monsterCount").textContent=monsters.length;
+}
+
+function attack(){
+ const target=monsters.find(m=>{
+  const d=Math.hypot(
+   m.mesh.position.x-player.position.x,
+   m.mesh.position.z-player.position.z
+  );
+  return d<2.8;
+ });
+
+ if(!target){
+  document.getElementById("status").textContent="Không có mục tiêu!";
+  return;
+ }
+
+ target.hp-=20;
+
+ target.mesh.scale.set(1.3,0.7,1.3);
+
+ setTimeout(()=>{
+  if(target.mesh)target.mesh.scale.set(1,1,1);
+ },120);
+
+ if(target.hp<=0){
+  scene.remove(target.mesh);
+  monsters.splice(monsters.indexOf(target),1);
+  exp+=30;
+
+  if(exp>=100){
+   exp-=100;
+   level++;
+   document.getElementById("status").textContent="LEVEL UP!";
+  }else{
+   document.getElementById("status").textContent="Đã hạ Slime! +30 EXP";
+  }
+ }
+
+ updateHUD();
+}
+
+document.getElementById("attack").addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ attack();
+});
+
+// ===========================
+// 8. DI CHUYỂN
+// ===========================
+
+function blocked(x,z){
+ if(obstacles.some(o=>
+  Math.hypot(x-o.x,z-o.z)<o.r+0.4
+ ))return true;
+
+ return false;
+}
+
+function movement(){
+ let dx=joyX;
+ let dz=joyY;
+
+ if(keys.w||keys.arrowup)dz-=1;
+ if(keys.s||keys.arrowdown)dz+=1;
+ if(keys.a||keys.arrowleft)dx-=1;
+ if(keys.d||keys.arrowright)dx+=1;
+
+ const len=Math.hypot(dx,dz);
+
+ if(len>0.1){
+  dx/=len;
+  dz/=len;
+
+  const speed=0.12;
+
+  const nx=player.position.x+dx*speed;
+  const nz=player.position.z+dz*speed;
+
+  if(!blocked(nx,player.position.z))player.position.x=nx;
+  if(!blocked(player.position.x,nz))player.position.z=nz;
+
+  player.rotation.y=Math.atan2(dx,dz);
+ }
+}
+
+// ===========================
+// 9. AI QUÁI VẬT
+// ===========================
+
+function updateMonsters(){
+ const dt=1/60;
+
+ for(const m of monsters){
+  const dx=player.position.x-m.mesh.position.x;
+  const dz=player.position.z-m.mesh.position.z;
+  const dist=Math.hypot(dx,dz);
+
+  if(dist<12 && dist>1.1){
+   m.mesh.position.x+=dx/dist*m.speed;
+   m.mesh.position.z+=dz/dist*m.speed;
+  }
+
+  if(dist>0.1){
+   m.mesh.rotation.y=Math.atan2(dx,dz);
+  }
+
+  m.phase+=0.07;
+  m.mesh.position.y=Math.abs(Math.sin(m.phase))*0.15;
+
+  if(dist<1.5){
+   m.attackTimer-=dt;
+
+   if(m.attackTimer<=0 && invulnerable<=0){
+    hp=Math.max(0,hp-m.damage);
+    invulnerable=0.8;
+    m.attackTimer=1.5;
+    updateHUD();
+
+    if(hp<=0){
+     document.getElementById("status").textContent="Bạn đã bị đánh bại!";
+    }
+   }
+  }
+ }
+
+ if(monsters.length<7 && Math.random()<0.003){
+  const angle=Math.random()*Math.PI*2;
+  const distance=12+Math.random()*8;
+
+  createSlime(
+   player.position.x+Math.cos(angle)*distance,
+   player.position.z+Math.sin(angle)*distance
+  );
+ }
+
+ if(invulnerable>0)invulnerable-=dt;
+}
+
+// ===========================
+// 10. CAMERA
+// ===========================
+
+function updateCamera(){
+ camera.position.set(
+  player.position.x,
+  19,
+  player.position.z+13
+ );
+
+ camera.lookAt(
+  player.position.x,
+  0,
+  player.position.z
+ );
+}
+
+// ===========================
+// 11. GAME LOOP
+// ===========================
+
+let frame=0;
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ if(hp>0){
+  movement();
+  updateMonsters();
+ }
+
+ if(frame%15===0){
+  updateWorld();
+
+  document.getElementById("position").textContent=
+   "Vị trí: "+
+   Math.floor(player.position.x)+", "+
+   Math.floor(player.position.z);
+ }
+
+ updateCamera();
+ renderer.render(scene,camera);
+
+ frame++;
+}
+
+updateWorld();
+updateHUD();
+animate();
+
+// RESIZE
+addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+
 </body>
 </html>
