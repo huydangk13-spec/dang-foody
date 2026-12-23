@@ -126,6 +126,43 @@
     <h3 id="total">Tổng tiền: 0đ</h3>
 </section>
 
+<section class="checkout" id="checkout">
+    <h2>Thông tin đặt hàng</h2>
+
+    <form id="checkout-form">
+        <label for="receiver">Tên người nhận</label>
+        <input
+            type="text"
+            id="receiver"
+            placeholder="Nhập tên người nhận"
+            required
+        >
+
+        <label for="phone">Số điện thoại</label>
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Nhập số điện thoại"
+            required
+        >
+
+        <label for="address">Địa chỉ giao hàng</label>
+        <textarea
+            id="address"
+            placeholder="Nhập địa chỉ nhận hàng"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Xác nhận đặt hàng
+        </button>
+    </form>
+
+    <p id="location-status">
+        Chưa xác nhận vị trí giao hàng.
+    </p>
+</section>
+
 <footer id="contact">
     <p>© 2026 DANG FOOD</p>
     <p>Website bán đồ ăn và thức uống</p>
