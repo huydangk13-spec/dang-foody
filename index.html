@@ -126,42 +126,42 @@
     <h3 id="total">Tổng tiền: 0đ</h3>
 </section>
 
-<section class="checkout" id="checkout">
-    <h2>Thông tin đặt hàng</h2>
 
-    <form id="checkout-form">
-        <label for="receiver">Tên người nhận</label>
-        <input
-            type="text"
-            id="receiver"
-            placeholder="Nhập tên người nhận"
-            required
-        >
+<section class="account" id="account">
+    <h2>Tài khoản DANG FOODY</h2>
 
-        <label for="phone">Số điện thoại</label>
-        <input
-            type="tel"
-            id="phone"
-            placeholder="Nhập số điện thoại"
-            required
-        >
-
-        <label for="address">Địa chỉ giao hàng</label>
-        <textarea
-            id="address"
-            placeholder="Nhập địa chỉ nhận hàng"
-            required
-        ></textarea>
-
-        <button type="submit">
-            Xác nhận đặt hàng
+    <div id="login-area">
+        <p>Đăng nhập để tạo hồ sơ và mua hàng.</p>
+        <button id="google-login">
+            Đăng nhập bằng Google
         </button>
-    </form>
+    </div>
 
-    <p id="location-status">
-        Chưa xác nhận vị trí giao hàng.
-    </p>
+    <div id="profile-area" hidden>
+        <div id="user-info"></div>
+
+        <h3>Hoàn thiện hồ sơ</h3>
+
+        <form id="profile-form">
+            <label for="profile-name">Họ và tên</label>
+            <input id="profile-name" required
+                   placeholder="Nhập họ và tên">
+
+            <label for="profile-phone">Số điện thoại</label>
+            <input id="profile-phone" type="tel"
+                   required placeholder="Nhập số điện thoại">
+
+            <label for="profile-address">Địa chỉ</label>
+            <textarea id="profile-address"
+                      required placeholder="Nhập địa chỉ"></textarea>
+
+            <button type="submit">Lưu hồ sơ</button>
+        </form>
+
+        <button id="logout-button">Đăng xuất</button>
+    </div>
 </section>
+
 
 <footer id="contact">
     <p>© 2026 DANG FOOD</p>
